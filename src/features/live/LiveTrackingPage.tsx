@@ -1,0 +1,13 @@
+import { LocateFixed, MapPin, Navigation, Signal, Timer } from 'lucide-react';
+import { useApp } from '@/context/AppContext';
+import { TopHeader } from '@/components/layout/TopHeader';
+import { FpvCameraOverlay } from '@/features/live/FpvCameraOverlay';
+import { IntercomButton } from '@/features/live/IntercomButton';
+import { TelemetrySensorGrid } from '@/features/live/TelemetrySensorGrid';
+
+const mapImage = 'https://images.pexels.com/photos/13105487/pexels-photo-13105487.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+
+export function LiveTrackingPage() {
+  const { activeMission, telemetry, setActiveTab } = useApp();
+  return <><TopHeader title="Live Tracking" subtitle="AeroMed Logistik · Unit AM-04" showBack /><main className="space-y-3 overflow-y-auto px-4 pb-24 pt-4"><div className="flex items-center justify-between"><div><p className="text-[8px] text-slate-400">Misi #{activeMission?.id ?? 'AMD-2025-0842'}</p><h1 className="text-[17px] font-bold tracking-[-0.04em] text-slate-800">{telemetry.flightPhase}</h1></div><div className="flex items-center gap-1 rounded-full bg-[#b7f5ea] px-2 py-1 text-[7px] font-bold text-[#08786e]"><Signal size={10} /> Sinyal Kuat</div></div><section className="relative h-[174px] overflow-hidden rounded-xl border border-slate-100 bg-[#b7d2c3]"><img src={mapImage} alt="Peta rute drone" className="h-full w-full object-cover opacity-80" /><div className="absolute inset-0 bg-[linear-gradient(28deg,transparent_48%,rgba(255,255,255,.7)_49%,rgba(255,255,255,.7)_50%,transparent_51%)]" /><div className="absolute left-[49%] top-[45%] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#08786e] text-white shadow-xl"><Navigation size={16} fill="currentColor" /></div><div className="absolute left-3 top-3 rounded-lg bg-white/90 px-2 py-1.5 text-[7px] font-bold text-slate-600"><LocateFixed size={10} className="mr-1 inline text-[#08786e]" /> Rute Aman · {activeMission?.destinationShort ?? 'Puskesmas Sukamaju'}</div><div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg bg-slate-900/80 px-3 py-2 text-white"><span className="flex items-center gap-1 text-[7px]"><MapPin size={10} className="text-[#8ce9d8]" /> 120 m</span><span className="flex items-center gap-1 text-[7px]"><Timer size={10} className="text-[#8ce9d8]" /> ETA 4 mnt</span><span className="text-[7px] font-bold">3,2 km</span></div></section><FpvCameraOverlay /><TelemetrySensorGrid telemetry={telemetry} /><IntercomButton /><button type="button" onClick={() => setActiveTab('handover')} className="w-full rounded-lg border border-[#b7f5ea] bg-white py-2.5 text-[9px] font-bold text-[#08786e]">Buka Panel Serah Terima</button></main></>;
+}
